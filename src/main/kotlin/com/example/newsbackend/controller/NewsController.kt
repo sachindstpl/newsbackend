@@ -3,12 +3,7 @@ package com.example.newsbackend.controller
 import com.example.newsbackend.model.News
 import com.example.newsbackend.service.NewsService
 import org.springframework.http.HttpStatus
-import org.springframework.http.HttpStatusCode
-import org.springframework.web.bind.annotation.GetMapping
-import org.springframework.web.bind.annotation.PathVariable
-import org.springframework.web.bind.annotation.RequestMapping
-import org.springframework.web.bind.annotation.RestController
-import org.springframework.web.server.ResponseStatusException
+import org.springframework.web.bind.annotation.*
 
 @RestController
 @RequestMapping("/api/news")
@@ -17,17 +12,30 @@ class NewsController(
 ) {
 
     @GetMapping
-    fun getNews() : List<News> {
-        return newsService.getAllNews();
+    fun getAllNews(): List<News> {
+        return newsService.getAllNews()
     }
 
     @GetMapping("/{id}")
     fun getNewsById(
         @PathVariable id: Long
-        ): News {
-        return newsService.getNewsById(id) ?: throw ResponseStatusException(
-            HttpStatus.NOT_FOUND,
-            "News article not found"
-        )
+    ): News {
+        return newsService.getNewsById(id)
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    fun createNews(
+        @RequestBody news: News
+    ): News {
+        return newsService.createNews(news)
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    fun deleteNews(
+        @PathVariable id: Long
+    ) {
+        newsService.deleteNews(id)
     }
 }
