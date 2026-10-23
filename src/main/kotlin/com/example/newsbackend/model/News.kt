@@ -2,9 +2,12 @@ package com.example.newsbackend.model
 
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
+import jakarta.persistence.FetchType
 import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
+import jakarta.persistence.JoinColumn
+import jakarta.persistence.ManyToOne
 import jakarta.persistence.Table
 
 @Entity
@@ -12,12 +15,19 @@ import jakarta.persistence.Table
 class News(
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    val id: Long? = null,
+    var id: Long? = null,
 
     @Column(nullable = false, length = 200)
-    val title: String,
+    var title: String = "",
 
     @Column(nullable = false, length = 2000)
-    val description: String
+    var description: String = "",
+
+    @Column(nullable = false, length = 50)
+    var category: String = "",
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "author_id", nullable = false)
+    var author: User? = null
 
 )
