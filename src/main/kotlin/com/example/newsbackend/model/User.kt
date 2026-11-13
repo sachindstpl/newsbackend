@@ -19,5 +19,11 @@ class User(
     var name: String = "",
 
     @Column(nullable = false, unique = true, length = 150)
-    var email: String = ""
+    var email: String = "",
+
+    @Column(name = "password_hash", length = 100)
+    var passwordHash: String? = null,
+
+    @Column(nullable = false, length = 30)
+    var role: String = "USER"
 )
